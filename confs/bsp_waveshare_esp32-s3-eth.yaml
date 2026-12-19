@@ -1,0 +1,101 @@
+# Board specific configuration for Waveshare ESP32-S3-ETH (POE)
+# https://www.waveshare.com/esp32-s3-eth.htm
+#
+
+substitutions:
+  # Board specific data
+  ## ISG command Relays
+  supergradhermetic_isg_relay_a_gpio: "GPIO42"
+  supergradhermetic_isg_relay_b_gpio: "GPIO41"
+  ## Blind Buttons (Up, Down; Stop: Up+Down)
+  supergradhermetic_blind_button_up_gpio: "GPIO17"
+  supergradhermetic_blind_button_down_gpio: "GPIO16"
+  ## Door/Window sensor
+  # supergradhermetic_door_window_sensor_detect_gpio: "GPIO18"
+  # supergradhermetic_door_window_sensor_tamper_gpio: "GPIO15"
+  supergradhermetic_door_window_sensor_detect_gpio: ""
+  supergradhermetic_door_window_sensor_tamper_gpio: ""
+
+
+esp32:
+  #board: esp32-s3-devkitc1-n16r8
+  #board: esp32-s3-devkitc-1
+  board: esp32s3box
+  variant: esp32s3
+  flash_size: 16MB
+  # flash_mode: dio
+  # cpu_frequency: 80MHz
+  cpu_frequency: 240MHz
+  # watchdog_timeout : 10s
+  framework:
+    type: esp-idf
+    version: recommended
+    sdkconfig_options:
+      COMPILER_OPTIMIZATION_SIZE: y
+      CONFIG_BT_ENABLED: n
+
+      CONFIG_PM_ENABLE: n
+      CONFIG_SPI_MASTER_IN_IRAM: y
+      CONFIG_SPI_MASTER_ISR_IN_IRAM: y
+      CONFIG_ETHERNET_SPI_ALLOC_IN_IRAM: y
+      CONFIG_W5500_ISR_IN_IRAM: y
+
+      # CONFIG_FREERTOS_USE_TRACE_FACILITY: y
+      # CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS: y
+      # CONFIG_FREERTOS_USE_STATS_FORMATTING_FUNCTIONS: y
+
+      # CONFIG_ESP_BROWNOUT_DET: y
+      # CONFIG_ESP_BROWNOUT_DET_LVL_SEL_7: y
+
+      CONFIG_ESP_MAIN_TASK_STACK_SIZE: "8192"
+      CONFIG_ESP_IPC_TASK_STACK_SIZE: "4096"
+      CONFIG_ESP_TIMER_TASK_STACK_SIZE: "4096"
+      CONFIG_ESP_EVENT_TASK_STACK_SIZE: "4096"
+      CONFIG_ESP_NETIF_TASK_STACK_SIZE: "4096"
+      CONFIG_ESP_CONSOLE_UART_TASK_STACK_SIZE: "4096"
+      CONFIG_LWIP_TCPIP_TASK_STACK_SIZE: "12288"
+      # CONFIG_HTTPD_TASK_STACK_SIZE: "16384"
+      # CONFIG_HEAP_POISONING_COMPREHENSIVE: "y"
+      # CONFIG_HEAP_TRACING_DEST_SRAM: "y"
+      # CONFIG_COMPILER_STACK_CHECK_MODE_STRONG: "y"
+      # CONFIG_FREERTOS_CHECK_STACKOVERFLOW_CANARY: "y"
+      # CONFIG_FREERTOS_WATCHPOINT_END_OF_STACK: "y"
+      # CONFIG_HEAP_TASK_TRACKING: "y"
+      # CONFIG_HEAP_ABORT_WHEN_ALLOCATION_FAILS: "y"
+
+      CONFIG_LWIP_NETCONN_FULLDUPLEX: y        # prevents use-after-close race on netconn
+      CONFIG_LWIP_TCP_CLOSE_TIMEOUT_MS: "2000" # don't linger too long on broken connections
+      CONFIG_LWIP_MAX_ACTIVE_TCP: "16"
+      CONFIG_LWIP_TCP_RECVMBOX_SIZE: "8"
+      CONFIG_LWIP_TCPIP_RECVMBOX_SIZE: "32"
+      CONFIG_LWIP_SO_RCVBUF: y
+
+      CONFIG_ESP_TASK_WDT_TIMEOUT_S: "60"
+
+# psram:
+#   mode: octal
+#   speed: 80MHz
+
+ethernet:
+  type: W5500
+  clk_pin: GPIO13
+  mosi_pin: GPIO11
+  miso_pin: GPIO12
+  cs_pin: GPIO14
+  interrupt_pin: GPIO10
+  #polling_interval: 2ms
+  reset_pin: GPIO9
+  clock_speed: 40MHz
+  mac_address: ${ethernet_mac_address}
+  # manual_ip:
+  #   static_ip: ${ethernet_static_ip_address}
+  #   subnet: ${ethernet_static_subnet}
+  #   gateway: ${ethernet_static_gateway}
+  #   dns1: ${ethernet_static_dns1}
+  #   dns2: ${ethernet_static_dns2}
+
+sensor:
+  - platform: internal_temperature
+    name: ${esp_internal_temperature}
+    entity_category: diagnostic
+    unit_of_measurement: ${temperature_measurement_unit}

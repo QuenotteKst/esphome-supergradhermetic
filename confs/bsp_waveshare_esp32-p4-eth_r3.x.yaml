@@ -1,0 +1,142 @@
+# Board specific configuration for Waveshare ESP32-P4-ETH (POE) R3
+# https://www.waveshare.com/esp32-p4-eth.htm
+
+substitutions:
+  # Board specific data
+  ## ISG command Relays
+  supergradhermetic_isg_relay_a_gpio: "GPIO14"
+  supergradhermetic_isg_relay_b_gpio: "GPIO6"
+  ## Blind Buttons (Up, Down; Stop: Up+Down)
+  supergradhermetic_blind_button_up_gpio: "GPIO21"
+  supergradhermetic_blind_button_down_gpio: "GPIO22"
+  ## Door/Window sensor
+  # supergradhermetic_door_window_sensor_detect_gpio: "GPIO23"
+  # supergradhermetic_door_window_sensor_tamper_gpio: "GPIO26"
+  supergradhermetic_door_window_sensor_detect_gpio: ""
+  supergradhermetic_door_window_sensor_tamper_gpio: ""
+
+
+esp32:
+  board: esp32-p4_r3-evboard
+  variant: esp32p4
+  engineering_sample: false
+  flash_size: 32MB
+  # flash_mode: qio
+  # flash_frequency: 40MHz
+  cpu_frequency: 360MHz
+  framework:
+    type: esp-idf
+    version: recommended
+    # version: 6.1.0
+    advanced:
+      enable_idf_experimental_features: true
+      # execute_from_psram: true  # Empêche le plantage Low-Power Watchdog (WDT)
+    sdkconfig_options:
+    #   CONFIG_BOOTLOADER_LOG_LEVEL_WARN: "y"
+    #   CONFIG_BOOTLOADER_LOG_LEVEL: "2"
+    #   CONFIG_ESPTOOLPY_FLASHMODE_QIO: "y"
+    #   CONFIG_ESPTOOLPY_FLASHSIZE_16MB: "y"
+    #   CONFIG_COMPILER_OPTIMIZATION_PERF: "y"
+    #   CONFIG_SPIRAM: "y"
+    #   CONFIG_SPIRAM_SPEED_200M: "y"
+    #   CONFIG_SPIRAM_XIP_FROM_PSRAM: "y"
+    #   CONFIG_CACHE_L2_CACHE_256KB: "y"
+    #   CONFIG_CACHE_L2_CACHE_LINE_128B: "y"
+    #   CONFIG_ESP_MAIN_TASK_STACK_SIZE: "10240"
+    #   CONFIG_FREERTOS_HZ: "1000"
+    #   CONFIG_FREERTOS_VTASKLIST_INCLUDE_COREID: "y"
+    #   CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS: "y"
+
+      CONFIG_ESP32P4_REV_MIN_FULL: "302"
+      # CONFIG_ESP32P4_REV_MAX_FULL: "399"
+      # CONFIG_ESP32P4_REV_MIN_300: "y"
+      # CONFIG_ESP32P4_SELECTS_REV_LESS_V3: "n"
+      # CONFIG_SPI_FLASH_ROM_IMPL: "y"
+      # CONFIG_MMU_PAGE_SIZE_64KB: "y"
+      # CONFIG_BOOTLOADER_SKIP_VALIDATE_ALWAYS: "y"
+      # CONFIG_GPIO_ESP32P4_SUPPORT_IO_MUX_SLEEP: "n"
+      # CONFIG_PM_SLP_DISABLE_GPIO: "y"
+
+      # CONFIG_SPIRAM_BOOT_INIT: "n"             # Désactive l'init précoce de la PSRAM au bootloader
+      # CONFIG_PM_SLP_DISABLE_GPIO: "y"
+
+      # CONFIG_SPIRAM_XIP_FROM_PSRAM: "y"
+      # CONFIG_BOOTLOADER_LOG_LEVEL_WARN: "y"
+      # CONFIG_BOOTLOADER_LOG_LEVEL: "2"
+      # CONFIG_CACHE_L2_CACHE_256KB: "y"
+      # CONFIG_CACHE_L2_CACHE_LINE_128B: "y"
+
+      # Désactive les protections de pile qui font crasher le point d'entry
+      # CONFIG_COMPILER_STACK_CHECK_MODE_NONE: "y"
+      # CONFIG_COMPILER_STACK_CHECK: "n"
+
+      # # Empêche la ROM de bloquer sur l'init des horloges RTC/LP
+      # CONFIG_BOOTLOADER_SKIP_VALIDATE_ALWAYS: "y"
+
+      # Verrouillage matériel de la tension Flash à 3.3V (Force On)
+      # CONFIG_BOOTLOADER_VDDSDIO_BOOST_1_9V: "n"
+      # CONFIG_CONFIG_BOOTLOADER_VDDSDIO_3_3V: "y"
+      # # Désactivation complète de la gestion d'énergie et de veille au boot
+      # CONFIG_PM_ENABLE: "n"
+      # CONFIG_PM_SLP_DISABLE_GPIO: "y"
+
+      # CONFIG_SPIRAM_BOOT_INIT: "n"             # CORRECTIF SOURCE : Ne pas toucher à la PSRAM au bootloader
+      # CONFIG_SPIRAM_IGNORE_NOTFOUND: "y"
+      # CONFIG_PM_RESTRICT_CPU_FREQ: "y"         # Empêche le CPU de sauter directement à 400MHz
+      # CONFIG_PM_HAL_CLOCK: "n"                     # Empêche la modification dynamique des horloges de calibration
+      # CONFIG_ESP_IO_MUX_VOLTAGE_REG_DISABLE: "y"   # Interdit au CPU de modifier les tensions de registres bas niveau
+      # CONFIG_BOOTLOADER_VDDSDIO_BOOST_1_9V: "n"    # Évite les variations de tension sur la flash
+
+      #CONFIG_ESP32P4_SELECTS_REV_GE_V3: "y"
+      # --- AJOUTEZ CES DEUX LIGNES POUR CORRIGER LE BLOCAGE DE L'ENTRY ---
+      # CONFIG_ESP_BOOTLOADER_SIZE: "0xF000"
+      #CONFIG_BOOTLOADER_LOG_LEVEL_WARN: "y" # Réduit la taille du bootloader pour éviter le crash
+      # CONFIG_BOOTLOADER_LOG_LEVEL: "2"
+      #CONFIG_ESPTOOLPY_FLASHSIZE_32MB: "y"  # Active le pilote flash 32MB dans le code
+
+      # 1. Force l'architecture matérielle ECO3 / v3.0 / v3.2 (ECO7)
+      # CONFIG_ESP32P4_SELECTS_REV_GE_V3: "y"
+      # CONFIG_ESP32P4_REV_MIN_3_0: "y"
+
+      # # 2. Gestion stricte du cache pour l'ECO7 (évite le gel à l'entry)
+      # CONFIG_SPI_FLASH_BOOT_LEGACY: "n"
+      # CONFIG_ESP_ROM_HAS_SPI_FLASH_MUTEX2: "y"
+
+      # # 3. Maintien du bootloader compact sous la barre des 24 Ko
+      # CONFIG_BOOTLOADER_LOG_LEVEL_WARN: "y"
+      # CONFIG_BOOTLOADER_LOG_LEVEL: "2"
+
+      CONFIG_ESP_CONSOLE_UART_DEFAULT: "y"
+      CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG: "n"
+      CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_360: "y"
+
+
+# psram:
+#   mode: hex
+#   speed: 200MHz
+
+logger:
+  hardware_uart: UART0
+
+ethernet:
+  type: IP101
+  mdc_pin: GPIO31
+  mdio_pin: GPIO52
+  power_pin: GPIO51
+  clk:
+    mode: CLK_EXT_IN
+    pin: GPIO50
+  phy_addr: 1
+  mac_address: ${ethernet_mac_address}
+  # manual_ip:
+  #   static_ip: ${ethernet_static_ip_address}
+  #   subnet: ${ethernet_static_subnet}
+  #   gateway: ${ethernet_static_gateway}
+  #   dns1: ${ethernet_static_dns1}
+  #   dns2: ${ethernet_static_dns2}
+
+sensor:
+  - platform: internal_temperature
+    name: ${esp_internal_temperature}
+    entity_category: diagnostic
+    unit_of_measurement: ${temperature_measurement_unit}

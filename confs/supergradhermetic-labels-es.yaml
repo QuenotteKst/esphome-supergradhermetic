@@ -1,0 +1,17 @@
+# These substitutions allow the end user to override certain values
+substitutions:
+  esp_internal_temperature: "Temperatura interna"
+  temperature_measurement_unit: "°C"
+  cover_name: "Persiana enrollable"
+  door_window:
+    door: "Puerta"
+    window: "Ventana"
+  door_window_sensor_name: "${ door_window[supergradhermetic_door_window_sensor_device_class] }"
+  door_window_sensor_tamper_name: "Manipulación ${door_window_sensor_name}"
+  slat_default_orientation_name: "Orientación predeterminada"
+  cover_reset_button_name: "Restablecer"
+  mode_sensor_name: "Modo"
+  operation_sensor_name: "Operación"
+  position_sensor_name: "Posición"
+  motor_position_sensor_name: "Posición del motor"
+  target_position_sensor_name: "Posición objetivo"

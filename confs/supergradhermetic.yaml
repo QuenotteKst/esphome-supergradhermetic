@@ -1,0 +1,111 @@
+# These substitutions allow the end user to override certain values
+substitutions:
+  cover_device_class: "shutter"
+  # Board specific data
+  ## Ethernet configuration
+  ethernet_mac_address: "00:01:02:03:04:05"
+  # ethernet_static_ip_address: "192.168.1.10"
+  # ethernet_static_subnet: "255.255.255.0"
+  # ethernet_static_gateway: "192.168.1.1"
+  # ethernet_static_dns1: "192.168.1.1"
+  # ethernet_static_dns2: "0.0.0.0"
+
+
+esphome:
+  name: ${name}
+  friendly_name: "${friendly_name}"
+  #name_add_mac_suffix: true
+  project:
+    name: "QuenotteKst.SuperGradhermetic"
+    version: "1.0.0"
+  includes:
+
+
+preferences:
+  flash_write_interval: 10s
+
+
+# SuperGradhermetic Config from here ----------------------------------------
+supergradhermetic:
+  id: supergradhermetic_comp
+  # Blind specific data
+  open_duration: ${supergradhermetic_open_duration}
+  close_duration: ${supergradhermetic_close_duration}
+  closed_blind_to_slat_low_position_duration: ${supergradhermetic_closed_blind_to_slat_low_position_duration}
+  closed_blind_to_slat_high_position_duration: ${supergradhermetic_closed_blind_to_slat_high_position_duration}
+  slat_orientation_unit_duration: ${supergradhermetic_slat_orientation_unit_duration}
+  slat_orientation_full_duration: ${supergradhermetic_slat_orientation_full_duration}
+  # Common data
+  blind_to_slat_end_wait_duration: ${supergradhermetic_blind_to_slat_end_wait_duration}
+  motor_security_duration: ${supergradhermetic_motor_security_duration}
+  # Board specific data
+  ## ISG command Relays
+  isg_relay_a_gpio: ${supergradhermetic_isg_relay_a_gpio}
+  isg_relay_b_gpio: ${supergradhermetic_isg_relay_b_gpio}
+  ## Blind Buttons (Up, Down; Stop: Up+Down)
+  blind_button_up_gpio: ${supergradhermetic_blind_button_up_gpio}
+  blind_button_down_gpio: ${supergradhermetic_blind_button_down_gpio}
+  ## Door/Window sensor
+  door_window_sensor_detect_gpio: ${supergradhermetic_door_window_sensor_detect_gpio}
+  door_window_sensor_tamper_gpio: ${supergradhermetic_door_window_sensor_tamper_gpio}
+
+
+cover:
+  - platform: supergradhermetic
+    id: sgh_cover
+    name: ${cover_name}
+    device_class: ${cover_device_class}
+
+button:
+  - platform: supergradhermetic
+    cover_reset_button:
+      id: cover_reset_button
+      name: ${cover_reset_button_name}
+      device_class: restart
+      entity_category: diagnostic
+
+text_sensor:
+  - platform: supergradhermetic
+    mode_sensor:
+      id: mode_sensor
+      name: ${mode_sensor_name}
+      icon: mdi:window-shutter-cog
+      entity_category: diagnostic
+    operation_sensor:
+      id: operation_sensor
+      name: ${operation_sensor_name}
+      icon: mdi:window-shutter-cog
+      entity_category: diagnostic
+    position_sensor:
+      id: position_sensor
+      name: ${position_sensor_name}
+      icon: mdi:window-shutter-cog
+      entity_category: diagnostic
+    motor_position_sensor:
+      id: motor_position_sensor
+      name: ${motor_position_sensor_name}
+      icon: mdi:window-shutter-cog
+      entity_category: diagnostic
+    target_position_sensor:
+      id: target_position_sensor
+      name: ${target_position_sensor_name}
+      icon: mdi:window-shutter-cog
+      entity_category: diagnostic
+
+number:
+  - platform: template
+    id: slat_default_orientation
+    name: ${slat_default_orientation_name}
+    icon: mdi:angle-acute
+    entity_category: config
+    min_value: 0
+    max_value: 100
+    initial_value: 50
+    step: 10
+    optimistic: true
+    restore_value: true
+    mode: slider
+    on_value:
+      - lambda: 'id(supergradhermetic_comp).action_cover_default_orientation(x);'
+    set_action:
+      - lambda: 'id(supergradhermetic_comp).action_cover_default_orientation(x);'

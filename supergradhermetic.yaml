@@ -1,0 +1,70 @@
+# SuperGradhermetic ESPHome
+substitutions:
+  name: "sgh-room-1"
+  friendly_name: "SGH Room 1"
+  ethernet_mac_address: "00:01:02:03:04:05"
+
+  ## Blind specific data
+  supergradhermetic_open_duration: "xxXms" # Mandatory
+  supergradhermetic_close_duration: "xxXms" # Mandatory
+  supergradhermetic_closed_blind_to_slat_low_position_duration: "xxXms" # Mandatory
+  supergradhermetic_closed_blind_to_slat_high_position_duration: "xxXms" # Mandatory
+  # supergradhermetic_slat_orientation_unit_duration: "xxXms"
+  # supergradhermetic_slat_orientation_full_duration: "xxXms"
+
+  ## Board specific data
+
+  ### ISG command Relays
+  # supergradhermetic_isg_relay_a_gpio: "GPIOxx" # Mandatory if it defers from board support file
+  # supergradhermetic_isg_relay_b_gpio: "GPIOxx" # Mandatory
+
+  ### Blind Buttons (Up, Down; Stop: Up+Down)
+  # supergradhermetic_blind_button_up_gpio: "GPIOxx" # Optional
+  # supergradhermetic_blind_button_down_gpio: "GPIOxx" # Optional
+
+  ### Door/Window sensor
+  # supergradhermetic_door_window_sensor_detect_gpio: "GPIOxx" # Optional
+  # supergradhermetic_door_window_sensor_tamper_gpio: "GPIOxx" # Optional
+  # supergradhermetic_door_window_sensor_device_class: "window"
+
+
+external_components:
+  - source: github://QuenotteKst/esphome-supergradhermetic@main
+    components: [ supergradhermetic ]
+    refresh: always
+
+packages:
+  remote_package:
+    url: https://github.com/QuenotteKst/esphome-supergradhermetic
+    ref: main
+    refresh: always
+    files: [
+            ## Boards (required one in the list)
+            confs/bsp_waveshare_esp32-p4-eth_r3.x.yaml,
+            # confs/bsp_waveshare_esp32-p4-eth_r1.x.yaml,
+            # confs/bsp_waveshare_esp32-s3-eth.yaml,
+
+            ## Configuration
+            confs/blind.yaml, # required
+            confs/debug.yaml, # required
+            confs/supergradhermetic.yaml, # required
+            confs/sensors.yaml, # required
+
+            ## Language
+            confs/supergradhermetic-labels-en.yaml # English
+            # confs/supergradhermetic-labels-fr.yaml # French
+            # confs/supergradhermetic-labels-es.yaml # Spanish
+           ]
+
+# Enable logging
+logger:
+  # level: VERY_VERBOSE
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: !secret sgh_room_1_supergradhermetic_api_key
+
+ota:
+  - platform: esphome
+    encryption:

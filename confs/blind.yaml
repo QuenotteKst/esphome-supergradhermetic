@@ -1,0 +1,12 @@
+# These substitutions allow the end user to override certain values
+substitutions:
+  # Blind specific data
+  supergradhermetic_open_duration: "19200ms"
+  supergradhermetic_close_duration: "19000ms"
+  supergradhermetic_closed_blind_to_slat_low_position_duration: "4000ms"
+  supergradhermetic_closed_blind_to_slat_high_position_duration: "5900ms"
+  supergradhermetic_slat_orientation_unit_duration: "100ms"
+  supergradhermetic_slat_orientation_full_duration: "1500ms"
+  # Common data
+  supergradhermetic_blind_to_slat_end_wait_duration: "1000ms"
+  supergradhermetic_motor_security_duration: "500ms"

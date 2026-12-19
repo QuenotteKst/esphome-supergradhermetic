@@ -1,0 +1,17 @@
+# These substitutions allow the end user to override certain values
+substitutions:
+  esp_internal_temperature: "Internal Temperature"
+  temperature_measurement_unit: "°C"
+  cover_name: "Rolling Shutter"
+  door_window:
+    door: "Door"
+    window: "Window"
+  door_window_sensor_name: "${ door_window[supergradhermetic_door_window_sensor_device_class] }"
+  door_window_sensor_tamper_name: "Tamper ${door_window_sensor_name}"
+  slat_default_orientation_name: "Default Orientation"
+  cover_reset_button_name: "Reset"
+  mode_sensor_name: "Mode"
+  operation_sensor_name: "Operation"
+  position_sensor_name: "Position"
+  motor_position_sensor_name: "Motor Position"
+  target_position_sensor_name: "Target Position"

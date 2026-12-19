@@ -1,0 +1,14 @@
+# These substitutions allow the end user to override certain values
+substitutions:
+  supergradhermetic_door_window_sensor_device_class: "window" # "door" or "window"
+
+binary_sensor:
+  - platform: supergradhermetic
+    door_window_sensor:
+      id: door_window_sensor
+      name: ${door_window_sensor_name}
+      device_class: ${supergradhermetic_door_window_sensor_device_class}
+    door_window_sensor_tamper:
+      id: door_window_sensor_tamper
+      name: ${door_window_sensor_tamper_name}
+      device_class: tamper
